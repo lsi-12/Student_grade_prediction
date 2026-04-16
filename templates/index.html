@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Grade Prediction</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>🎓 Student Grade Prediction System</h1>
+    <p class="subtitle">Enter details to predict student performance</p>
+
+    <form method="POST">
+
+        <div class="input-group">
+            <label>Student ID</label>
+            <input type="text" name="student" placeholder="Enter Student ID (S101)" required>
+        </div>
+
+        <div class="input-group">
+            <label>Courses</label>
+            <input type="text" name="courses" placeholder="Example: Math,DSA" required>
+        </div>
+
+        <div class="input-group">
+            <label>Semester</label>
+            <input type="number" name="semester" placeholder="Enter Semester" required>
+        </div>
+
+        <button type="submit">🔍 Predict Performance</button>
+
+    </form>
+
+    {% if result %}
+    <div class="result-box">
+
+        <h2>📊 Result</h2>
+
+        <p><strong>Score:</strong> {{ result.score }}</p>
+        <p><strong>Grade:</strong> {{ result.grade }}</p>
+        <p><strong>Risk Level:</strong> {{ result.risk }}</p>
+        <p><strong>Recommended Courses:</strong> {{ result.rec }}</p>
+
+    </div>
+    {% endif %}
+
+</div>
+
+</body>
+</html>
